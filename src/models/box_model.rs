@@ -14,6 +14,13 @@ fn display_bool(v: &bool) -> String {
     if *v { "Y" } else { "N" }.to_string()
 }
 
+#[derive(Clone, Copy, clap::ValueEnum)]
+#[repr(u8)]
+pub enum DiagnosticLogType {
+    Vpn = 0,
+    CloudDownload = 1,
+}
+
 /// Box group info (API: GET /api/client/v2/box/grouped/without/box)
 #[derive(Debug, Clone, Serialize, Deserialize, Tabled)]
 pub struct BoxGroup {

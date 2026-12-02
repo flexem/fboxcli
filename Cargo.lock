@@ -441,7 +441,7 @@ dependencies = [
 
 [[package]]
 name = "fboxcli"
-version = "0.1.2"
+version = "0.1.4"
 dependencies = [
  "aes-gcm",
  "anyhow",
