@@ -1,5 +1,5 @@
-use anyhow::{Context, Result};
-use crate::api::FBoxClient;
+use anyhow::{bail, Context, Result};
+use crate::api::{check_response, FBoxClient};
 use crate::models::box_model::*;
 use crate::t;
 
@@ -46,6 +46,41 @@ pub async fn get_info(client: &mut FBoxClient, box_id: i64) -> Result<BoxInfo> {
     let info: BoxInfo = resp.json().await
         .context(t!("Failed to parse FBox info response", "解析 FBox 详情响应失败"))?;
     Ok(info)
+}
+
+pub async fn get_diagnostic_log(
+    client: &mut FBoxClient,
+    box_id: Option<i64>,
+    box_no: Option<&str>,
+    log_type: DiagnosticLogType,
+) -> Result<Vec<u8>> {
+    let path = match (box_id, box_no) {
+        (Some(box_id), None) => format!("/api/v2/box/{box_id}/diagnostic/log"),
+        (None, Some(_)) => "/api/v2/box/diagnostic/log".to_string(),
+        _ => bail!("{}", t!("Provide either a box ID or serial number", "请提供设备 ID 或序列号，且只能提供一个")),
+    };
+    let mut request = client.request(reqwest::Method::GET, &path).await?;
+    request = request.query(&[("logType", log_type as u8)]);
+    if let Some(box_no) = box_no {
+        request = request.query(&[("boxNo", box_no)]);
+    }
+    let response = check_response(request.send().await?)
+        .await
+        .context(match box_id {
+            Some(id) => t!("Failed to get FBox diagnostic log (ID: {})", "获取 FBox(ID: {}) 诊断日志失败", id),
+            None => t!("Failed to get FBox diagnostic log (serial: {})", "获取 FBox(序列号: {}) 诊断日志失败", box_no.unwrap_or_default()),
+        })?;
+    let media_type = response.headers()
+        .get(reqwest::header::CONTENT_TYPE)
+        .and_then(|value| value.to_str().ok())
+        .and_then(|value| value.split(';').next());
+    anyhow::ensure!(
+        media_type.is_some_and(|value| value.trim().eq_ignore_ascii_case("text/plain")),
+        "{}", t!("Expected a plain-text diagnostic log", "诊断日志接口未返回纯文本")
+    );
+    let content = response.bytes().await
+        .context(t!("Failed to read FBox diagnostic log", "读取 FBox 诊断日志失败"))?;
+    Ok(content.to_vec())
 }
 
 pub async fn set_memo(client: &mut FBoxClient, box_id: i64, content: &str) -> Result<()> {

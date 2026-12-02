@@ -263,6 +263,25 @@ fboxcli box info 12345
 fboxcli box info 12345 --json
 ```
 
+### box diagnostic-log
+
+获取在线 FBox 的详细诊断日志，需要对该设备有远程操作权限。
+
+`BOX_ID` 与 `--box-no` 二选一。若 Manager 尚未部署 `boxNo` 查询接口，请用 `BOX_ID`。
+
+```bash
+fboxcli box diagnostic-log [BOX_ID] [--box-no <BOX_NO>] [--log-type vpn|cloud-download] [--output <PATH>] [--json]
+```
+
+默认读取 VPN 透传日志。加 `--log-type cloud-download` 可读取远程下载日志。默认输出 UTF-8 原文，`--json` 将同一文本放在 `content` 字段。
+
+`--output <PATH>` 将原始字节写入新文件，已有文件会保留。与 `--json` 一起使用时返回 `path` 和 `bytesWritten`。
+
+```bash
+fboxcli box diagnostic-log 12345 --output vpn.log
+fboxcli box diagnostic-log --box-no FB001234 --log-type cloud-download --json
+```
+
 ### box memo
 
 设置 FBox 的备注信息。

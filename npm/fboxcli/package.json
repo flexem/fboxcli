@@ -1,6 +1,6 @@
 {
   "name": "@flexem/fboxcli",
-  "version": "0.1.2",
+  "version": "0.1.4",
   "description": "Agent-native CLI for FBox IoT platform API",
   "license": "MIT",
   "repository": {
@@ -25,8 +25,8 @@
     "agent"
   ],
   "optionalDependencies": {
-    "@flexem/fboxcli-win32-x64": "0.1.2",
-    "@flexem/fboxcli-darwin-arm64": "0.1.2",
-    "@flexem/fboxcli-linux-x64": "0.1.2"
+    "@flexem/fboxcli-win32-x64": "0.1.4",
+    "@flexem/fboxcli-darwin-arm64": "0.1.4",
+    "@flexem/fboxcli-linux-x64": "0.1.4"
   }
 }

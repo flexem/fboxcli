@@ -54,6 +54,7 @@
 | `box rename <boxId> <alias>` | POST | `/api/client/v2/box/{boxId}/alias` |
 | `box delete <boxId>` | DELETE | `/api/client/v2/box/{boxId}` |
 | `box info <boxId>` | GET | `/api/v2/box/{boxId}/info` |
+| `box diagnostic-log [BOX_ID] [--box-no BOX_NO]` | GET | 按 ID: `/api/v2/box/{boxId}/diagnostic/log?logType=...`；按序列号: `/api/v2/box/diagnostic/log?boxNo=...&logType=...` |
 | `box memo <boxId> <content>` | POST | `/api/client/box/{boxId}/memo` |
 
 ---

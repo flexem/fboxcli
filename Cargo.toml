@@ -1,12 +1,12 @@
 [package]
 name = "fboxcli"
-version = "0.1.2"
+version = "0.1.4"
 edition = "2024"
 description = "Agent-native CLI for FBox IoT platform API"
 
 [dependencies]
 clap = { version = "4.6", features = ["derive"] }
-reqwest = { version = "0.13", features = ["json", "form"] }
+reqwest = { version = "0.13", features = ["json", "form", "query"] }
 tokio = { version = "1.51", features = ["full"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"

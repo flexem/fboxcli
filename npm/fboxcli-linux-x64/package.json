@@ -1,6 +1,6 @@
 {
   "name": "@flexem/fboxcli-linux-x64",
-  "version": "0.1.2",
+  "version": "0.1.4",
   "description": "The Linux x64 binary for fboxcli",
   "license": "MIT",
   "repository": {
